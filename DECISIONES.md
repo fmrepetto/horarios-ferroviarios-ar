@@ -9,6 +9,18 @@ Formato: **Decisión** · por qué · alternativas descartadas.
 - **Dominio**: subdominio de Plataforma14, dominio propio o `*.pages.dev`. Mientras tanto se usa `*.pages.dev`.
 - **Fin de vigencia** de las temporadas 2022/23, 2023/24 y 2025/26, y **inicio** de 2025/26: hoy son supuestos (ver `temporada.yml`).
 
+## 2026-12-02 · Trazas de OpenStreetMap
+
+- **Trazas y estaciones de OpenStreetMap en `datos/lineas/<linea>/geo/`** (GeoJSON, WGS84, simplificadas a 4 m), bajadas una vez y guardadas en el repo. Incluye el ramal General Guido – Divisadero de Pinamar. · Van junto a los demás datos de la línea, siguiendo la estructura en español del repo (`datos/`, no `data/`). · Estos archivos son **ODbL 1.0**, no CC BY: el mapa tiene que mostrar "© colaboradores de OpenStreetMap".
+
+## 2026-12-02 · Mapa satelital
+
+- **El mapa del sitio pasa a MapLibre GL JS 4.7.1 (desde unpkg) con fondo satelital**, ya en la fase 0 y sin build. Arriba del mapa hay un selector Satélite / Mapa. · Francisco necesita ver la traza sobre imágenes satelitales; MapLibre ya estaba elegido para la fase 2 y funciona igual cargado desde un `<script>`. · El dibujo SVG anterior se eliminó.
+- **Imágenes satelitales: Esri World Imagery**, con su atribución en el mapa ("Imágenes © Esri, Maxar, Earthstar Geographics"). · Es gratis, sin API key, cubre la provincia con buena resolución y se usa así en muchos proyectos sin fines de lucro. · Si el sitio pasara a tener fines comerciales hay que revisar sus condiciones o cambiar a otra fuente (por ejemplo, Sentinel-2 cloudless de EOX). El modo **Mapa** usa el estilo `liberty` de OpenFreeMap, como estaba decidido.
+- **La traza y las estaciones se copian a `sitio/datos/roca-mdp/`**, porque Cloudflare Pages solo publica `sitio/`. El original sigue en `datos/lineas/roca-mdp/geo/` y el workflow *Sitio* falla si las dos copias difieren.
+- **Trenes y nombres de estaciones como marcadores HTML** sobre el mapa, no como capas de símbolos. · Toman los colores del tema (`--temporada-a`, `--temporada-b`) sin traducirlos, y no necesitan fuentes de glifos, que el fondo satelital no trae. La vía toma `--via` y `--fondo` del tema.
+- **Gestos cooperativos**: en la página hay que usar Ctrl + rueda (o dos dedos en el celular) para mover el mapa, así no atrapa el desplazamiento de la página.
+
 ## 2026-12-02 · Publicación (fase 0)
 
 - **El sitio publicado vive en `sitio/`, sin paso de build** en la fase 0. Cloudflare Pages sirve esa carpeta tal cual (build command vacío, salida `sitio`). · El prototipo ya es HTML y JS listos; agregar un build ahora solo suma piezas que fallan. · En la fase 2 (Svelte + Vite) pasa a `npm run build` con salida `dist`. La carpeta `prototipo/` del borrador se reemplazó por `sitio/`.

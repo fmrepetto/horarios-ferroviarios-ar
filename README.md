@@ -39,7 +39,8 @@ y abrir http://localhost:8000.
 
 ```
 sitio/                          lo que se publica (Cloudflare Pages sirve esta carpeta)
-  index.html                    el simulador (prototipo de la fase 0, autocontenido)
+  index.html                    el simulador (fase 0; mapa con MapLibre y fondo satelital)
+  datos/roca-mdp/               copia de la traza y las estaciones que carga el mapa
   estilos.css                   diagramación; toma colores y fuentes del tema
   config.js                     textos y tema elegido
   temas/                        un .css por tema: predeterminado, neutro, plantilla
@@ -49,6 +50,7 @@ datos/lineas/<linea>/
   temporadas/<temporada>/
     horario.csv                 horario transcripto (ver docs/carga-de-horarios.md)
     temporada.yml               vigencia, feriados y fuentes
+  geo/                          trazas y estaciones de OpenStreetMap (GeoJSON, licencia ODbL)
 salida/                         feeds GTFS generados (.zip), uno por temporada
 scripts/
   build_gtfs.py                 horario.csv -> GTFS
@@ -97,4 +99,4 @@ Estos datos no son oficiales.
 
 ## Licencia
 
-Código: [MIT](LICENSE). Datos: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es), citando las fuentes originales.
+Código: [MIT](LICENSE). Datos: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es), citando las fuentes originales. Las trazas de `datos/lineas/*/geo/` vienen de OpenStreetMap y son [ODbL](https://opendatacommons.org/licenses/odbl/) (© colaboradores de OpenStreetMap).

@@ -1,0 +1,345 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Plaza Constitución",
+    "line": "constitucion-mar-del-plata",
+    "km_on_line": 0.0,
+    "offset_m": 0,
+    "approx": false,
+    "source": "OpenStreetMap",
+    "license": "ODbL-1.0",
+    "attribution": "© colaboradores de OpenStreetMap, ODbL 1.0"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -58.38008,
+     -34.629
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Coronel Brandsen",
+    "line": "constitucion-mar-del-plata",
+    "km_on_line": 64.3,
+    "offset_m": 0,
+    "approx": false,
+    "source": "OpenStreetMap",
+    "license": "ODbL-1.0",
+    "attribution": "© colaboradores de OpenStreetMap, ODbL 1.0"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -58.23243,
+     -35.16693
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Chascomús",
+    "line": "constitucion-mar-del-plata",
+    "km_on_line": 116.9,
+    "offset_m": 2,
+    "approx": false,
+    "source": "OpenStreetMap",
+    "license": "ODbL-1.0",
+    "attribution": "© colaboradores de OpenStreetMap, ODbL 1.0"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -57.98253,
+     -35.57892
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Lezama",
+    "line": "constitucion-mar-del-plata",
+    "km_on_line": 152.0,
+    "offset_m": 2,
+    "approx": false,
+    "source": "OpenStreetMap",
+    "license": "ODbL-1.0",
+    "attribution": "© colaboradores de OpenStreetMap, ODbL 1.0"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -57.89542,
+     -35.87385
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Castelli",
+    "line": "constitucion-mar-del-plata",
+    "km_on_line": 177.7,
+    "offset_m": 0,
+    "approx": false,
+    "source": "OpenStreetMap",
+    "license": "ODbL-1.0",
+    "attribution": "© colaboradores de OpenStreetMap, ODbL 1.0"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -57.81037,
+     -36.09302
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Sevigné",
+    "line": "constitucion-mar-del-plata",
+    "km_on_line": 191.5,
+    "offset_m": 1,
+    "approx": false,
+    "source": "OpenStreetMap",
+    "license": "ODbL-1.0",
+    "attribution": "© colaboradores de OpenStreetMap, ODbL 1.0"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -57.7426,
+     -36.20361
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Dolores",
+    "line": "constitucion-mar-del-plata",
+    "km_on_line": 203.7,
+    "offset_m": 1,
+    "approx": false,
+    "source": "OpenStreetMap",
+    "license": "ODbL-1.0",
+    "attribution": "© colaboradores de OpenStreetMap, ODbL 1.0"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -57.6876,
+     -36.30311
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "General Guido",
+    "line": "constitucion-mar-del-plata",
+    "km_on_line": 245.4,
+    "offset_m": 1,
+    "approx": false,
+    "source": "OpenStreetMap",
+    "license": "ODbL-1.0",
+    "attribution": "© colaboradores de OpenStreetMap, ODbL 1.0"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -57.79101,
+     -36.65543
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Maipú",
+    "line": "constitucion-mar-del-plata",
+    "km_on_line": 271.4,
+    "offset_m": 0,
+    "approx": true,
+    "source": "OpenStreetMap",
+    "license": "ODbL-1.0",
+    "attribution": "© colaboradores de OpenStreetMap, ODbL 1.0"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -57.89007,
+     -36.86566
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Las Armas",
+    "line": "constitucion-mar-del-plata",
+    "km_on_line": 296.7,
+    "offset_m": 0,
+    "approx": false,
+    "source": "OpenStreetMap",
+    "license": "ODbL-1.0",
+    "attribution": "© colaboradores de OpenStreetMap, ODbL 1.0"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -57.83235,
+     -37.08707
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "General Pirán",
+    "line": "constitucion-mar-del-plata",
+    "km_on_line": 318.3,
+    "offset_m": 3,
+    "approx": false,
+    "source": "OpenStreetMap",
+    "license": "ODbL-1.0",
+    "attribution": "© colaboradores de OpenStreetMap, ODbL 1.0"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -57.77871,
+     -37.27684
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Coronel Vidal",
+    "line": "constitucion-mar-del-plata",
+    "km_on_line": 338.6,
+    "offset_m": 1,
+    "approx": false,
+    "source": "OpenStreetMap",
+    "license": "ODbL-1.0",
+    "attribution": "© colaboradores de OpenStreetMap, ODbL 1.0"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -57.72843,
+     -37.45448
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Vivoratá",
+    "line": "constitucion-mar-del-plata",
+    "km_on_line": 362.4,
+    "offset_m": 1,
+    "approx": false,
+    "source": "OpenStreetMap",
+    "license": "ODbL-1.0",
+    "attribution": "© colaboradores de OpenStreetMap, ODbL 1.0"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -57.6693,
+     -37.66386
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Mar del Plata",
+    "line": "constitucion-mar-del-plata",
+    "km_on_line": 400.0,
+    "offset_m": 0,
+    "approx": false,
+    "source": "OpenStreetMap",
+    "license": "ODbL-1.0",
+    "attribution": "© colaboradores de OpenStreetMap, ODbL 1.0"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -57.56537,
+     -37.98818
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Santo Domingo",
+    "line": "general-guido-pinamar",
+    "km_on_line": 20.1,
+    "offset_m": 3,
+    "approx": false,
+    "source": "OpenStreetMap",
+    "license": "ODbL-1.0",
+    "attribution": "© colaboradores de OpenStreetMap, ODbL 1.0"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -57.5882,
+     -36.71385
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "General Madariaga",
+    "line": "general-guido-pinamar",
+    "km_on_line": 72.2,
+    "offset_m": 0,
+    "approx": false,
+    "source": "OpenStreetMap",
+    "license": "ODbL-1.0",
+    "attribution": "© colaboradores de OpenStreetMap, ODbL 1.0"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -57.14065,
+     -36.99985
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Divisadero de Pinamar",
+    "line": "general-guido-pinamar",
+    "km_on_line": 100.3,
+    "offset_m": 0,
+    "approx": false,
+    "source": "OpenStreetMap",
+    "license": "ODbL-1.0",
+    "attribution": "© colaboradores de OpenStreetMap, ODbL 1.0"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -56.9028,
+     -37.09983
+    ]
+   }
+  }
+ ]
+}
