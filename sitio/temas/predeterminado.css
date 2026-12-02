@@ -1,0 +1,46 @@
+/*
+  Tema predeterminado del simulador.
+
+  Un tema es solo una lista de variables CSS (los "tokens" de diseño).
+  Para crear uno nuevo: copiá temas/plantilla.css, cambiá los valores y elegilo
+  en config.js (tema: "mi-tema") o con ?tema=mi-tema en la URL.
+  Guía completa: docs/personalizar-estilos.md
+
+  light-dark(claro, oscuro) define un color para el modo claro y otro para el oscuro.
+*/
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap");
+
+:root {
+  color-scheme: light dark;
+
+  /* Colores base */
+  --fondo: light-dark(#ffffff, #0e1114);        /* fondo de la página */
+  --texto: light-dark(#0b0d0f, #eef1f3);        /* texto principal, bordes de botones */
+  --texto-suave: light-dark(#5c6670, #9aa5ae);  /* textos secundarios, etiquetas */
+  --linea: light-dark(#d9dee2, #2a3138);        /* separadores, grilla del diagrama */
+  --resaltado-fila: light-dark(#fff4d6, #2c2614); /* fila elegida en la tabla */
+
+  /* Mapa */
+  --mar: light-dark(#bfe3f2, #13344a);
+  --tierra: light-dark(#f6f4ee, #171b1f);
+  --via: light-dark(#1c2226, #dfe5ea);          /* traza del ferrocarril */
+
+  /* Datos */
+  --temporada-a: light-dark(#0a6fc2, #4fb0ff);  /* temporada principal */
+  --temporada-b: light-dark(#e2560b, #ff8a3d);  /* temporada con la que se compara */
+  --ahora: #e4002b;                             /* hora actual, foco del teclado */
+
+  /* Tipografía */
+  --fuente-texto: Archivo, system-ui, sans-serif;
+  --fuente-titulos: Archivo, system-ui, sans-serif;
+  --peso-titulos: 800;
+  --ancho-titulos: 112%;                        /* font-stretch; 100% si la fuente no es variable */
+  --tamano-texto: 16px;
+
+  /* Forma */
+  --radio: 4px;                                 /* esquinas de botones y menús */
+  --radio-mapa: 6px;
+  --borde-controles: 1.5px;
+  --franja-superior: 8px;                       /* franja arriba del título; 0 para quitarla */
+  --franja-superior-color: var(--texto);
+}

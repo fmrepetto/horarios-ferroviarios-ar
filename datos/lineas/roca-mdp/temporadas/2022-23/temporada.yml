@@ -1,0 +1,9 @@
+nombre: Verano 2022/23
+desde: 2022-12-19
+hasta: 2023-03-31   # SUPUESTO: el PDF no indica fin de vigencia
+feriados: [2022-12-25, 2023-01-01, 2023-02-20, 2023-02-21, 2023-03-24]
+fuentes:
+  - titulo: Horario y tarifario oficial LD Mar del Plata (19/12/2022), Trenes Argentinos
+    url: https://www.argentina.gob.ar/sites/default/files/horario_y_tarifario_ld_mar_del_plata_19_12_2022_tar_03_2023_vs_00_-_1080_x_1920.pdf
+    tipo: oficial
+notas: Horas oficiales en todas las paradas publicadas.

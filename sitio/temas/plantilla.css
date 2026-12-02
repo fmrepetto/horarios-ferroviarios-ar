@@ -1,0 +1,42 @@
+/*
+  Plantilla para un tema nuevo.
+
+  1. Copiá este archivo con otro nombre, en minúsculas y sin espacios (por ejemplo temas/mi-tema.css).
+  2. Cambiá los valores. Todas las variables tienen que estar: el chequeo automático
+     (scripts/verificar_temas.py) avisa si falta alguna.
+  3. Elegilo en config.js (tema: "mi-tema") o probalo con ?tema=mi-tema en la URL.
+
+  Si tu sitio no tiene modo oscuro, usá un solo color en vez de light-dark(...)
+  y poné color-scheme: light.
+*/
+/* @import url("https://fonts.googleapis.com/css2?family=TU+FUENTE&display=swap"); */
+
+:root {
+  color-scheme: light dark;
+
+  --fondo: light-dark(#ffffff, #111111);
+  --texto: light-dark(#111111, #f2f2f2);
+  --texto-suave: light-dark(#666666, #a0a0a0);
+  --linea: light-dark(#dddddd, #333333);
+  --resaltado-fila: light-dark(#fff4d6, #2c2614);
+
+  --mar: light-dark(#cfe8f3, #14303f);
+  --tierra: light-dark(#f7f7f5, #1a1a1a);
+  --via: light-dark(#222222, #e0e0e0);
+
+  --temporada-a: light-dark(#0a6fc2, #4fb0ff);
+  --temporada-b: light-dark(#e2560b, #ff8a3d);
+  --ahora: #e4002b;
+
+  --fuente-texto: system-ui, sans-serif;
+  --fuente-titulos: system-ui, sans-serif;
+  --peso-titulos: 700;
+  --ancho-titulos: 100%;
+  --tamano-texto: 16px;
+
+  --radio: 4px;
+  --radio-mapa: 6px;
+  --borde-controles: 1.5px;
+  --franja-superior: 0px;
+  --franja-superior-color: var(--texto);
+}

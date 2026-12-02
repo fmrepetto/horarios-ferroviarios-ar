@@ -1,0 +1,9 @@
+nombre: Verano 2025/26
+desde: 2025-12-15   # SUPUESTO: la nota no indica inicio exacto
+hasta: 2026-03-31   # SUPUESTO
+feriados: [2025-12-25, 2026-01-01, 2026-02-16, 2026-02-17, 2026-03-24]
+fuentes:
+  - titulo: El Cronista, 18/11/2025 (salidas)
+    url: https://www.cronista.com/informacion-gral/trenes-argentinos-lanzo-los-pasajes-para-la-temporada-de-verano-como-viajar-a-mar-del-plata-cordoba-y-rosario-por-menos-de-32000
+    tipo: prensa
+notas: Solo las salidas son publicadas. Llegadas y paradas intermedias estimadas con la marcha 2023/24 (marcadas con ~).

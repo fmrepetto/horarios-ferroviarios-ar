@@ -1,0 +1,69 @@
+# Sitio: chequeos rápidos de la carpeta sitio/, que es la que publica Cloudflare Pages.
+#
+# La publicación en sí no la hace GitHub Actions: Cloudflare Pages está conectado al
+# repositorio y publica solo cada push a main (y una vista previa por pull request).
+# Ver docs/cloudflare-pages.md
+name: Sitio
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "sitio/**"
+      - "scripts/verificar_temas.py"
+      - ".github/workflows/sitio.yml"
+  pull_request:
+    paths:
+      - "sitio/**"
+      - "scripts/verificar_temas.py"
+      - ".github/workflows/sitio.yml"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  verificar:
+    name: Verificar temas y archivos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cada tema define todas las variables
+        run: python scripts/verificar_temas.py
+
+      - name: Los archivos que carga index.html existen
+        run: |
+          cd sitio
+          faltan=0
+          for f in $(grep -oE '(src|href)="[^"#:?]+"' index.html | sed -E 's/^(src|href)="//; s/"$//'); do
+            if [ ! -f "$f" ]; then echo "::error file=sitio/index.html::No existe sitio/$f"; faltan=1; fi
+          done
+          tema=$(grep -oE 'tema: *"[a-z0-9-]+"' config.js | grep -oE '"[a-z0-9-]+"' | tr -d '"')
+          if [ ! -f "temas/$tema.css" ]; then echo "::error file=sitio/config.js::El tema \"$tema\" no existe en sitio/temas/"; faltan=1; fi
+          exit $faltan
+
+  navegador:
+    name: Probar la página en un navegador
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Instalar Playwright y Chromium
+        run: |
+          npm install --no-save --no-package-lock playwright@1.49.1
+          npx playwright install --with-deps chromium
+
+      - name: Abrir el sitio con cada tema y buscar errores
+        run: |
+          python3 -m http.server 8000 --directory sitio > /dev/null 2>&1 &
+          sleep 1
+          node scripts/probar_sitio.mjs http://localhost:8000/

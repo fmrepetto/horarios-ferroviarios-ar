@@ -1,0 +1,26 @@
+{
+  // Tareas del proyecto: Ctrl+Shift+P (Cmd+Shift+P en Mac) > "Tasks: Run Task".
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Generar GTFS (todas las temporadas)",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} scripts/build_gtfs.py",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Verificar temas",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} scripts/verificar_temas.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "Ver el sitio en http://localhost:8000",
+      "type": "shell",
+      "command": "${command:python.interpreterPath} -m http.server 8000 --directory sitio",
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}
