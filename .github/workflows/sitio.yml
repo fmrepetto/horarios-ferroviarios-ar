@@ -40,7 +40,8 @@ jobs:
         run: |
           cd sitio
           faltan=0
-          for f in $(grep -oE '(src|href)="[^"#:?]+"' index.html | sed -E 's/^(src|href)="//; s/"$//'); do
+          # solo las etiquetas <script src> y <link href> del HTML, no los textos dentro del JavaScript
+          for f in $(grep -oE '<(script|link)[^>]* (src|href)="[^"#:?$]+"' index.html | sed -E 's/.* (src|href)="//; s/"$//'); do
             if [ ! -f "$f" ]; then echo "::error file=sitio/index.html::No existe sitio/$f"; faltan=1; fi
           done
           tema=$(grep -oE 'tema: *"[a-z0-9-]+"' config.js | grep -oE '"[a-z0-9-]+"' | tr -d '"')
