@@ -179,31 +179,33 @@ const ESTILOS={
  mapa:"https://tiles.openfreemap.org/styles/liberty"};
 const PRINCIPALES=new Set([0,2,6,7,13]);
 const cssColor=v=>{const e=document.createElement("i");e.style.color=`var(${v})`;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
-let cargado=false,map=null,GEO=null,LINE=null,CUM=[],stIdx=[],capa="satelite";const trenMk=new Map();
+let estiloListo=false,cargado=false,map=null,GEO=null,LINE=null,CUM=[],stIdx=[],capa="satelite";const trenMk=new Map();
 const prep=()=>{const kx=Math.cos(36.5*Math.PI/180);CUM=[0];for(let i=1;i<LINE.length;i++)CUM.push(CUM[i-1]+Math.hypot((LINE[i][0]-LINE[i-1][0])*kx,LINE[i][1]-LINE[i-1][1]));
  stIdx=ST.map(st=>{let bi=0,bd=1e9;LINE.forEach((q,i)=>{const d=Math.hypot(q[0]-st[2],q[1]-st[3]);if(d<bd){bd=d;bi=i}});return bi})};
 const posOn=(a,b,f)=>{const d=CUM[stIdx[a]]+f*(CUM[stIdx[b]]-CUM[stIdx[a]]);let lo=0,hi=CUM.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(CUM[m]<=d)lo=m;else hi=m}
  const g=(d-CUM[lo])/((CUM[hi]-CUM[lo])||1);return[LINE[lo][0]+g*(LINE[hi][0]-LINE[lo][0]),LINE[lo][1]+g*(LINE[hi][1]-LINE[lo][1])]};
-const addCapas=()=>{if(!map||!GEO||map.getSource("via"))return;const fondo=cssColor("--fondo"),via=cssColor("--via");
+const addCapas=()=>{if(!map||!GEO||map.getSource("via"))return;try{const fondo=cssColor("--fondo"),via=cssColor("--via");
  map.addSource("via",{type:"geojson",data:GEO.trazas,attribution:OSM_ATTR});map.addSource("est",{type:"geojson",data:GEO.estaciones});
  map.addLayer({id:"via-borde",type:"line",source:"via",layout:{"line-join":"round","line-cap":"round"},paint:{"line-color":fondo,"line-width":["interpolate",["linear"],["zoom"],6,4,12,8],"line-opacity":.85}});
- map.addLayer({id:"via",type:"line",source:"via",layout:{"line-join":"round","line-cap":"round"},paint:{"line-color":via,"line-width":["interpolate",["linear"],["zoom"],6,2,12,4],"line-dasharray":["case",["==",["get","id"],"general-guido-pinamar"],["literal",[2,1.5]],["literal",[1,0]]]}});
- map.addLayer({id:"est",type:"circle",source:"est",paint:{"circle-color":fondo,"circle-stroke-color":via,"circle-stroke-width":2,"circle-radius":["interpolate",["linear"],["zoom"],6,3,12,6]}})};
+ const ancho=["interpolate",["linear"],["zoom"],6,2,12,4],ramal=["==",["get","id"],"general-guido-pinamar"];
+ map.addLayer({id:"via",type:"line",source:"via",filter:["!",ramal],layout:{"line-join":"round","line-cap":"round"},paint:{"line-color":via,"line-width":ancho}});
+ map.addLayer({id:"via-ramal",type:"line",source:"via",filter:ramal,layout:{"line-join":"round"},paint:{"line-color":via,"line-width":ancho,"line-dasharray":[2,1.5]}});
+ map.addLayer({id:"est",type:"circle",source:"est",paint:{"circle-color":fondo,"circle-stroke-color":via,"circle-stroke-width":2,"circle-radius":["interpolate",["linear"],["zoom"],6,3,12,6]}})}catch(e){console.warn("capas:",e)}};
 const etiquetas=()=>{if(!GEO)return;for(const f of GEO.estaciones.features){const n=f.properties.name,i=ST.findIndex(s=>s[2]===f.geometry.coordinates[0]);
  const el=document.createElement("div");el.className="est-etq"+(PRINCIPALES.has(i)?" principal":"");el.textContent=n.replace("Plaza ","");
  new maplibregl.Marker({element:el,anchor:"right",offset:[-8,0]}).setLngLat(f.geometry.coordinates).addTo(map)}
  const z=()=>$("map").classList.toggle("lejos",map.getZoom()<8.2);map.on("zoom",z);z()};
 const drawMap=()=>{if(map||!window.maplibregl)return;
- try{map=new maplibregl.Map({container:"map",style:ESTILOS[capa],bounds:[[-58.45,-38.05],[-56.85,-34.58]],fitBoundsOptions:{padding:24},attributionControl:false,cooperativeGestures:true,locale:{"CooperativeGesturesHandler.WindowsHelpText":"Usá Ctrl + rueda para hacer zoom","CooperativeGesturesHandler.MacHelpText":"Usá ⌘ + rueda para hacer zoom","CooperativeGesturesHandler.MobileHelpText":"Usá dos dedos para mover el mapa"}});
+ try{map=new maplibregl.Map({container:"map",style:ESTILOS[capa],bounds:[[-58.45,-38.05],[-56.85,-34.58]],fitBoundsOptions:{padding:{top:24,bottom:44,left:24,right:24}},attributionControl:false,cooperativeGestures:true,locale:{"CooperativeGesturesHandler.WindowsHelpText":"Usá Ctrl + rueda para hacer zoom","CooperativeGesturesHandler.MacHelpText":"Usá ⌘ + rueda para hacer zoom","CooperativeGesturesHandler.MobileHelpText":"Usá dos dedos para mover el mapa"}});
   map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right");
   map.addControl(new maplibregl.AttributionControl({compact:true,customAttribution:OSM_ATTR}),"bottom-right");
-  map.on("style.load",addCapas);map.on("load",()=>{cargado=true;etiquetas()});map.on("error",e=>console.warn("mapa:",e.error&&e.error.message))}
+  map.on("style.load",()=>{estiloListo=true;addCapas()});map.on("load",()=>{cargado=true;etiquetas();document.querySelectorAll("#map .maplibregl-compact-show").forEach(e=>e.classList.remove("maplibregl-compact-show"))});map.on("error",e=>console.warn("mapa:",e.error&&e.error.message))}
  catch(e){map=null;$("map").innerHTML='<p class="sin-mapa">No se pudo cargar el mapa en este navegador.</p>'}};
 fetch("datos/roca-mdp/trazas-roca-mdp.geojson").then(r=>r.json()).then(trazas=>fetch("datos/roca-mdp/estaciones-roca-mdp.geojson").then(r=>r.json()).then(estaciones=>{
  GEO={trazas,estaciones};LINE=trazas.features.find(f=>f.properties.id==="constitucion-mar-del-plata").geometry.coordinates;prep();
- if(map){try{if(map.isStyleLoaded())addCapas()}catch(e){}if(cargado)etiquetas()}drawTrains()})).catch(e=>console.warn("trazas:",e));
+ if(map){if(estiloListo)addCapas();if(cargado)etiquetas()}drawTrains()})).catch(e=>console.warn("trazas:",e));
 $("capas").onclick=e=>{const b=e.target.closest("button");if(!b||!map||b.dataset.capa===capa)return;capa=b.dataset.capa;
- [...$("capas").children].forEach(x=>x.setAttribute("aria-pressed",x===b));map.setStyle(ESTILOS[capa])};
+ [...$("capas").children].forEach(x=>x.setAttribute("aria-pressed",x===b));estiloListo=false;map.setStyle(ESTILOS[capa])};
 const drawTrains=()=>{let c=0;const vivos=new Set();
  for(const t of active()){const p=at(t,now);if(!p)continue;if(dirF!=="all"&&dirF!==t.dir)continue;c++;
   if(!map||!LINE)continue;vivos.add(t);let mk=trenMk.get(t);
