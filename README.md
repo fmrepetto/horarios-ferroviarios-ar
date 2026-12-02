@@ -39,7 +39,8 @@ y abrir http://localhost:8000.
 
 ```
 sitio/                          lo que se publica (Cloudflare Pages sirve esta carpeta)
-  index.html                    el simulador (prototipo de la fase 0, autocontenido)
+  index.html                    el simulador (fase 0; mapa con MapLibre y fondo satelital)
+  datos/roca-mdp/               copia de la traza y las estaciones que carga el mapa
   estilos.css                   diagramación; toma colores y fuentes del tema
   config.js                     textos y tema elegido
   temas/                        un .css por tema: predeterminado, neutro, plantilla

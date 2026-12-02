@@ -16,7 +16,9 @@
  const modo=q.get("modo")||c.modo;if(modo==="claro"||modo==="oscuro")r.dataset.modo=modo;
  if(q.has("embebido")&&q.get("embebido")!=="0")r.dataset.embebido="";})();
 </script>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <link rel="stylesheet" href="estilos.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -40,8 +42,9 @@
 <main class="band" style="padding-top:18px">
   <section class="card">
     <h2>Mapa</h2>
-    <p class="n"><span id="cnt">0</span> trenes en circulación. Traza esquemática entre estaciones.</p>
-    <div class="fig" id="map"><svg id="mapsvg" role="img" aria-label="Mapa de la traza Constitución – Mar del Plata con los trenes en circulación"></svg></div>
+    <div class="mapa-cab"><p class="n"><span id="cnt">0</span> trenes en circulación sobre la vía real.</p>
+      <div class="capas" id="capas" role="group" aria-label="Fondo del mapa"><button data-capa="satelite" aria-pressed="true">Satélite</button><button data-capa="mapa" aria-pressed="false">Mapa</button></div></div>
+    <div class="fig" id="map" role="region" aria-label="Mapa de la vía Constitución – Mar del Plata con los trenes en circulación"></div>
   </section>
   <section class="card">
     <h2>Diagrama de marcha</h2>
@@ -60,7 +63,7 @@
 <section class="band notes">
   <h2>De dónde salen los datos</h2>
   <ul id="src"></ul>
-  <p>Los kilómetros y la traza son aproximados (líneas rectas entre estaciones). Los trenes que salen de noche y llegan a la madrugada se muestran también en la madrugada del mismo día elegido.</p>
+  <p>La traza de la vía y las estaciones vienen de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (© colaboradores de OpenStreetMap, licencia ODbL) y los kilómetros se miden sobre esa traza. Imágenes satelitales de Esri; mapa de calles de OpenFreeMap. Los trenes que salen de noche y llegan a la madrugada se muestran también en la madrugada del mismo día elegido.</p>
 </section>
 
 <footer class="band credito" id="credito"></footer>
@@ -74,10 +77,7 @@
 
 <script>
 {
-const ST=[["Constitución",0,-58.3807,-34.6277],["Cnel. Brandsen",71,-58.2348,-35.1683],["Chascomús",114,-58.015,-35.573],["Lezama",143,-57.895,-35.869],["Castelli",182,-57.806,-36.092],["Sevigné",194,-57.742,-36.205],["Dolores",204,-57.676,-36.314],["Gral. Guido",237,-57.788,-36.642],["Maipú",270,-57.882,-36.866],["Las Armas",295,-57.829,-37.086],["Gral. Pirán",318,-57.773,-37.278],["Cnel. Vidal",338,-57.728,-37.447],["Vivoratá",365,-57.666,-37.664],["Mar del Plata",400,-57.58,-37.985]];
-const VIA={0:[[-58.396,-34.775],[-58.385,-34.888],[-58.382,-34.983]]};
-const COAST=[[-58.75,-34.33],[-58.58,-34.40],[-58.50,-34.47],[-58.44,-34.54],[-58.36,-34.60],[-58.33,-34.64],[-58.24,-34.71],[-58.17,-34.75],[-57.98,-34.82],[-57.90,-34.85],[-57.53,-35.02],[-57.15,-35.42],[-57.27,-35.60],[-57.37,-35.84],[-57.22,-36.08],[-57.02,-36.24],[-56.85,-36.30],[-56.72,-36.29],[-56.72,-36.36],[-56.70,-36.49],[-56.68,-36.72],[-56.67,-36.88],[-56.86,-37.11],[-56.96,-37.26],[-57.05,-37.35],[-57.40,-37.75],[-57.50,-37.84],[-57.53,-38.00],[-57.55,-38.08],[-57.70,-38.18],[-57.84,-38.27],[-58.10,-38.40]];
-const TOWNS=[["Pinamar",-56.86,-37.11],["Villa Gesell",-56.96,-37.26],["San Clemente",-56.72,-36.36]];
+const ST=[["Constitución",0.0,-58.38008,-34.629],["Cnel. Brandsen",64.3,-58.23243,-35.16693],["Chascomús",116.9,-57.98253,-35.57892],["Lezama",152.0,-57.89542,-35.87385],["Castelli",177.7,-57.81037,-36.09302],["Sevigné",191.5,-57.7426,-36.20361],["Dolores",203.7,-57.6876,-36.30311],["Gral. Guido",245.4,-57.79101,-36.65543],["Maipú",271.4,-57.89007,-36.86566],["Las Armas",296.7,-57.83235,-37.08707],["Gral. Pirán",318.3,-57.77871,-37.27684],["Cnel. Vidal",338.6,-57.72843,-37.45448],["Vivoratá",362.4,-57.6693,-37.66386],["Mar del Plata",400.0,-57.56537,-37.98818]];
 const SEAS=[["2022","Verano 2022/23","Horario oficial vigente desde el 19/12/2022"],["2023","Verano 2023/24","Horario oficial vigente desde el 18/12/2023"],["2025","Verano 2025/26","Salidas publicadas; llegadas estimadas"],["2026","Verano 2026/27","Salidas publicadas (14/12/2026 al 4/4/2027); llegadas estimadas"]];
 const SRC=[
  ["Verano 2022/23: horario y tarifario oficial de Trenes Argentinos (19/12/2022)","https://www.argentina.gob.ar/sites/default/files/horario_y_tarifario_ld_mar_del_plata_19_12_2022_tar_03_2023_vs_00_-_1080_x_1920.pdf"],
@@ -172,42 +172,48 @@ const active=()=>T.filter(t=>(t.s===A||(B&&t.s===B))&&dayMatch(t,DAY));
 const col=t=>t.s===A?"var(--temporada-a)":"var(--temporada-b)";
 const at=(t,m)=>{for(const off of[0,-1440]){const tm=t.tm.map(x=>x+off);const lo=Math.min(tm[0],tm[13]),hi=Math.max(tm[0],tm[13]);if(m<lo||m>hi)continue;
   const ord=t.dir==="d"?[...tm.keys()]:[...tm.keys()].reverse();for(let j=0;j<13;j++){const a=ord[j],b=ord[j+1];if(m>=tm[a]&&m<=tm[b]){const f=tm[b]===tm[a]?0:(m-tm[a])/(tm[b]-tm[a]);return{a,b,f,km:ST[a][1]+f*(ST[b][1]-ST[a][1])}}}}return null};
-// ---- mapa
-const LON0=-58.8,LON1=-56.35,LAT0=-34.38,LAT1=-38.38,KX=Math.cos(36.4*Math.PI/180);
-let P=null;
-const drawMap=()=>{const s=$("mapsvg"),W=s.clientWidth,H=s.clientHeight;if(!W)return;
- const sc=Math.min(W/((LON1-LON0)*KX),H/(LAT0-LAT1)),ox=(W-(LON1-LON0)*KX*sc)/2,oy=(H-(LAT0-LAT1)*sc)/2;
- P=(lo,la)=>[ox+(lo-LON0)*KX*sc,oy+(LAT0-la)*sc];
- const pts=a=>a.map(p=>P(p[0],p[1]).map(v=>v.toFixed(1)).join(",")).join(" ");
- const land=[...COAST,[-58.10,-39],[-59.5,-39],[-59.5,-34.0],[-58.75,-34.0]];
- const path=[];ST.forEach((st,i)=>{path.push([st[2],st[3]]);(VIA[i]||[]).forEach(p=>path.push(p))});
- const small=W<360;
- let h=`<polygon points="${pts(land)}" fill="var(--tierra)" stroke="var(--linea)" stroke-width="1"/>`;
- h+=`<text x="${P(-57.35,-34.62)[0]}" y="${P(-57.35,-34.62)[1]}" font-size="13" fill="var(--texto-suave)" font-style="italic" text-anchor="middle">Río de la Plata</text>`;
- h+=`<text x="${P(-56.95,-37.85)[0]}" y="${P(-56.95,-37.85)[1]}" font-size="13" fill="var(--texto-suave)" font-style="italic" text-anchor="middle">Mar Argentino</text>`;
- h+=`<text x="${P(-57.0,-35.8)[0]}" y="${P(-57.0,-35.8)[1]}" font-size="12" fill="var(--texto-suave)" font-style="italic" text-anchor="middle">Bahía</text><text x="${P(-57.0,-35.8)[0]}" y="${P(-57.0,-35.8)[1]+14}" font-size="12" fill="var(--texto-suave)" font-style="italic" text-anchor="middle">Samborombón</text>`;
- h+=`<polyline points="${pts([[ST[7][2],ST[7][3]],[-57.2,-36.85],[-56.92,-37.07]])}" fill="none" stroke="var(--texto-suave)" stroke-width="2" stroke-dasharray="4 4"/>`;
- if(!small)TOWNS.forEach(t=>{const[x,y]=P(t[1],t[2]);h+=`<circle cx="${x}" cy="${y}" r="2.5" fill="var(--texto-suave)"/><text x="${x+6}" y="${y+4}" font-size="12" fill="var(--texto-suave)">${t[0]}</text>`});
- h+=`<polyline points="${pts(path)}" fill="none" stroke="var(--via)" stroke-width="4" stroke-linejoin="round"/>`;
- ST.forEach((st,i)=>{const[x,y]=P(st[2],st[3]);const big=i===0||i===13||i===2||i===6||i===7;
-  h+=`<circle cx="${x}" cy="${y}" r="${big?6:4}" fill="var(--fondo)" stroke="var(--via)" stroke-width="2.5"/>`;
-  if(big||!small)h+=`<text x="${x-10}" y="${y+4}" font-size="${big?14:12}" font-weight="${big?700:400}" fill="var(--texto)" text-anchor="end" paint-order="stroke" stroke="var(--tierra)" stroke-width="4">${st[0]}</text>`});
- h+='<g id="trains"></g>';s.innerHTML=h;
- // posiciones geométricas por estación
- geo=[];ST.forEach((st,i)=>geo.push(P(st[2],st[3])));geoPath=path.map(p=>P(p[0],p[1]));
- stIdx=[];let k=0;ST.forEach((st,i)=>{stIdx.push(k);k+=1+(VIA[i]||[]).length});drawTrains()};
-let geo=[],geoPath=[],stIdx=[];
-const posOn=(a,b,f)=>{const lo=Math.min(a,b),hi=Math.max(a,b);const seg=geoPath.slice(stIdx[lo],stIdx[hi]+1);if(a>b)seg.reverse();
- const L=[0];for(let i=1;i<seg.length;i++)L.push(L[i-1]+Math.hypot(seg[i][0]-seg[i-1][0],seg[i][1]-seg[i-1][1]));const d=f*L[L.length-1];
- for(let i=1;i<seg.length;i++)if(d<=L[i]){const g=(d-L[i-1])/((L[i]-L[i-1])||1);return[seg[i-1][0]+g*(seg[i][0]-seg[i-1][0]),seg[i-1][1]+g*(seg[i][1]-seg[i-1][1])]}return seg[seg.length-1]};
-const drawTrains=()=>{const g=$("trains");if(!g||!P)return;let h="",c=0,dots="";const placed=[];
+// ---- mapa (MapLibre). Traza y estaciones: datos/roca-mdp/*.geojson, copia de datos/lineas/roca-mdp/geo/ (OpenStreetMap, ODbL)
+const OSM_ATTR='<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores de OpenStreetMap</a>';
+const ESTILOS={
+ satelite:{version:8,sources:{sat:{type:"raster",tiles:["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"],tileSize:256,maxzoom:19,attribution:'Imágenes © <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a>, Maxar, Earthstar Geographics'}},layers:[{id:"sat",type:"raster",source:"sat"}]},
+ mapa:"https://tiles.openfreemap.org/styles/liberty"};
+const PRINCIPALES=new Set([0,2,6,7,13]);
+const cssColor=v=>{const e=document.createElement("i");e.style.color=`var(${v})`;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
+let cargado=false,map=null,GEO=null,LINE=null,CUM=[],stIdx=[],capa="satelite";const trenMk=new Map();
+const prep=()=>{const kx=Math.cos(36.5*Math.PI/180);CUM=[0];for(let i=1;i<LINE.length;i++)CUM.push(CUM[i-1]+Math.hypot((LINE[i][0]-LINE[i-1][0])*kx,LINE[i][1]-LINE[i-1][1]));
+ stIdx=ST.map(st=>{let bi=0,bd=1e9;LINE.forEach((q,i)=>{const d=Math.hypot(q[0]-st[2],q[1]-st[3]);if(d<bd){bd=d;bi=i}});return bi})};
+const posOn=(a,b,f)=>{const d=CUM[stIdx[a]]+f*(CUM[stIdx[b]]-CUM[stIdx[a]]);let lo=0,hi=CUM.length-1;while(hi-lo>1){const m=(lo+hi)>>1;if(CUM[m]<=d)lo=m;else hi=m}
+ const g=(d-CUM[lo])/((CUM[hi]-CUM[lo])||1);return[LINE[lo][0]+g*(LINE[hi][0]-LINE[lo][0]),LINE[lo][1]+g*(LINE[hi][1]-LINE[lo][1])]};
+const addCapas=()=>{if(!map||!GEO||map.getSource("via"))return;const fondo=cssColor("--fondo"),via=cssColor("--via");
+ map.addSource("via",{type:"geojson",data:GEO.trazas,attribution:OSM_ATTR});map.addSource("est",{type:"geojson",data:GEO.estaciones});
+ map.addLayer({id:"via-borde",type:"line",source:"via",layout:{"line-join":"round","line-cap":"round"},paint:{"line-color":fondo,"line-width":["interpolate",["linear"],["zoom"],6,4,12,8],"line-opacity":.85}});
+ map.addLayer({id:"via",type:"line",source:"via",layout:{"line-join":"round","line-cap":"round"},paint:{"line-color":via,"line-width":["interpolate",["linear"],["zoom"],6,2,12,4],"line-dasharray":["case",["==",["get","id"],"general-guido-pinamar"],["literal",[2,1.5]],["literal",[1,0]]]}});
+ map.addLayer({id:"est",type:"circle",source:"est",paint:{"circle-color":fondo,"circle-stroke-color":via,"circle-stroke-width":2,"circle-radius":["interpolate",["linear"],["zoom"],6,3,12,6]}})};
+const etiquetas=()=>{if(!GEO)return;for(const f of GEO.estaciones.features){const n=f.properties.name,i=ST.findIndex(s=>s[2]===f.geometry.coordinates[0]);
+ const el=document.createElement("div");el.className="est-etq"+(PRINCIPALES.has(i)?" principal":"");el.textContent=n.replace("Plaza ","");
+ new maplibregl.Marker({element:el,anchor:"right",offset:[-8,0]}).setLngLat(f.geometry.coordinates).addTo(map)}
+ const z=()=>$("map").classList.toggle("lejos",map.getZoom()<8.2);map.on("zoom",z);z()};
+const drawMap=()=>{if(map||!window.maplibregl)return;
+ try{map=new maplibregl.Map({container:"map",style:ESTILOS[capa],bounds:[[-58.45,-38.05],[-56.85,-34.58]],fitBoundsOptions:{padding:24},attributionControl:false,cooperativeGestures:true,locale:{"CooperativeGesturesHandler.WindowsHelpText":"Usá Ctrl + rueda para hacer zoom","CooperativeGesturesHandler.MacHelpText":"Usá ⌘ + rueda para hacer zoom","CooperativeGesturesHandler.MobileHelpText":"Usá dos dedos para mover el mapa"}});
+  map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right");
+  map.addControl(new maplibregl.AttributionControl({compact:true,customAttribution:OSM_ATTR}),"bottom-right");
+  map.on("style.load",addCapas);map.on("load",()=>{cargado=true;etiquetas()});map.on("error",e=>console.warn("mapa:",e.error&&e.error.message))}
+ catch(e){map=null;$("map").innerHTML='<p class="sin-mapa">No se pudo cargar el mapa en este navegador.</p>'}};
+fetch("datos/roca-mdp/trazas-roca-mdp.geojson").then(r=>r.json()).then(trazas=>fetch("datos/roca-mdp/estaciones-roca-mdp.geojson").then(r=>r.json()).then(estaciones=>{
+ GEO={trazas,estaciones};LINE=trazas.features.find(f=>f.properties.id==="constitucion-mar-del-plata").geometry.coordinates;prep();
+ if(map){try{if(map.isStyleLoaded())addCapas()}catch(e){}if(cargado)etiquetas()}drawTrains()})).catch(e=>console.warn("trazas:",e));
+$("capas").onclick=e=>{const b=e.target.closest("button");if(!b||!map||b.dataset.capa===capa)return;capa=b.dataset.capa;
+ [...$("capas").children].forEach(x=>x.setAttribute("aria-pressed",x===b));map.setStyle(ESTILOS[capa])};
+const drawTrains=()=>{let c=0;const vivos=new Set();
  for(const t of active()){const p=at(t,now);if(!p)continue;if(dirF!=="all"&&dirF!==t.dir)continue;c++;
-  const[x,y]=posOn(p.a,p.b,p.f);const lab=(t.est?"":t.n+" ")+(t.dir==="d"?"↓":"↑");const isSel=sel===t;
-  dots+=`<circle cx="${x}" cy="${y}" r="${isSel?11:8}" fill="${col(t)}" stroke="var(--fondo)" stroke-width="2.5"/>`;
-  let ly=y+5;while(placed.some(q=>Math.abs(q[1]-ly)<16&&Math.abs(q[0]-x)<130))ly+=16;placed.push([x,ly]);
-  if(Math.abs(ly-y-5)>1)h+=`<line x1="${x+8}" y1="${y}" x2="${x+12}" y2="${ly-4}" stroke="${col(t)}"/>`;
-  h+=`<text x="${x+13}" y="${ly}" font-size="13" font-weight="700" fill="${col(t)}" paint-order="stroke" stroke="var(--tierra)" stroke-width="4">${lab} ${fmt(t.dep)}</text>`}
- g.innerHTML=dots+h;$("cnt").textContent=c};
+  if(!map||!LINE)continue;vivos.add(t);let mk=trenMk.get(t);
+  if(!mk){const el=document.createElement("div");el.className="tren";const lab=(t.est?"":t.n+" ")+(t.dir==="d"?"↓":"↑")+" "+fmt(t.dep);
+   el.innerHTML='<i></i><b></b>';el.querySelector("b").textContent=lab;el.querySelector("i").style.background=col(t);el.querySelector("b").style.color=col(t);el.title=seasonName(t.s)+", sale "+fmt(t.dep);
+   mk=new maplibregl.Marker({element:el,anchor:"left",offset:[-9,0]});mk.setLngLat(posOn(p.a,p.b,p.f)).addTo(map);trenMk.set(t,mk)}
+  else mk.setLngLat(posOn(p.a,p.b,p.f));
+  mk.getElement().classList.toggle("sel",sel===t)}
+ for(const[t,mk]of trenMk)if(!vivos.has(t)){mk.remove();trenMk.delete(t)}
+ $("cnt").textContent=c};
 // ---- diagrama de marcha
 const drawMarey=()=>{const s=$("mareysvg"),W=s.clientWidth,H=s.clientHeight;if(!W)return;const narrow=W<520;
  const ml=narrow?74:104,mr=12,mt=24,mb=28,X=m=>ml+(m/1440)*(W-ml-mr),Y=km=>mt+(km/400)*(H-mt-mb);
@@ -240,7 +246,7 @@ const table=()=>{rows=active().filter(t=>dirF==="all"||dirF===t.dir).sort((a,b)=
   return`<tr data-i="${i}"><td><span class="sw" style="background:${col(t)}"></span>${seasonName(t.s).replace("Verano ","")}</td><td>${t.est?'<span class="tag">s/n</span>':t.n}</td><td>${t.dir==="d"?"A Mar del Plata":"A Constitución"}</td><td class="t">${fmt(t.dep)}</td><td class="t">${fmt(t.arr)}${t.est?' <span class="tag">estimado</span>':""}</td><td class="t">${dur(t.arr-t.dep)}</td><td>${stops?stops+" · ":""}${t.note}</td><td class="t" data-now></td></tr>`}).join("")||'<tr><td colspan="8">No hay servicios este día.</td></tr>';tickTable()};
 const tickTable=()=>{const trs=$("tbl").tBodies[0].rows;rows.forEach((t,i)=>{const r=trs[i];if(!r)return;const p=at(t,now);const c=r.querySelector("[data-now]");
  let txt;if(p){const ni=t.dir==="d"?p.b:p.a;txt="Hacia "+ST[ni][0]}else txt=(now<(t.dep%1440))?"Por salir":"Llegó";if(c.textContent!==txt)c.textContent=txt;r.classList.toggle("run",!!p);r.classList.toggle("sel",sel===t)})};
-const all=()=>{tabs();drawMap();drawMarey();stats();table()};
+const all=()=>{tabs();drawMap();for(const mk of trenMk.values())mk.remove();trenMk.clear();drawMarey();stats();table()};
 // ---- eventos
 $("sA").onchange=e=>{A=e.target.value;if(B===A)B="";$("sB").value=B;sel=null;save();all()};
 $("sB").onchange=e=>{B=e.target.value===A?"":e.target.value;$("sB").value=B;sel=null;save();all()};
@@ -251,7 +257,7 @@ $("play").onclick=()=>{playing=!playing;$("play").setAttribute("aria-pressed",pl
 $("tm").oninput=e=>{now=+e.target.value;tick()};
 $("tbl").onclick=e=>{const r=e.target.closest("tr[data-i]");if(!r)return;const t=rows[+r.dataset.i];sel=sel===t?null:t;if(sel){const lo=Math.min(t.tm[0],t.tm[13]);now=((lo%1440)+5)%1440}drawMarey();tick()};
 const tick=()=>{$("clk").textContent=fmt(now);$("tm").value=Math.floor(now);drawTrains();drawNow();tickTable()};
-const ro=new ResizeObserver(()=>{drawMap();drawMarey()});ro.observe($("map"));ro.observe($("marey"));
+const ro=new ResizeObserver(()=>drawMarey());ro.observe($("marey"));
 if(matchMedia("(prefers-reduced-motion: reduce)").matches){speed=60}
 let last=performance.now(),acc=0;
 const loop=ts=>{const dt=Math.min(.25,(ts-last)/1000);last=ts;if(playing){now=(now+dt*speed/60)%1440;acc+=dt;if(acc>.05){acc=0;tick()}}requestAnimationFrame(loop)};

@@ -94,3 +94,18 @@ tbody tr { cursor: pointer; }
   .stack td:empty { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Mapa MapLibre: fondo, trenes y estaciones */
+.mapa-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 6px 12px; margin-bottom: 8px; }
+.mapa-cab p.n { margin: 0; }
+.capas { display: flex; gap: 4px; }
+.capas button { min-height: 36px; padding: 0 10px; font-size: 14px; }
+#map .maplibregl-canvas:focus-visible { outline: 3px solid var(--ahora); }
+.sin-mapa { margin: 0; padding: 24px; color: var(--texto); }
+.tren { display: flex; align-items: center; gap: 4px; pointer-events: none; }
+.tren i { width: 16px; height: 16px; border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 1px 4px rgb(0 0 0 / .5); flex: none; }
+.tren.sel i { width: 22px; height: 22px; }
+.tren b { font: 700 13px/1 var(--fuente-texto); white-space: nowrap; padding: 3px 5px; border-radius: 3px; background: rgb(255 255 255 / .9); }
+.est-etq { font: 12px/1 var(--fuente-texto); color: #fff; white-space: nowrap; text-shadow: 0 0 3px #000, 0 0 2px #000, 0 0 1px #000; pointer-events: none; }
+.est-etq.principal { font-size: 14px; font-weight: 700; }
+#map.lejos .est-etq:not(.principal) { display: none; }

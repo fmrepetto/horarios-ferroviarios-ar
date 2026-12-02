@@ -10,11 +10,13 @@ on:
     branches: [main]
     paths:
       - "sitio/**"
+      - "datos/lineas/*/geo/**"
       - "scripts/verificar_temas.py"
       - ".github/workflows/sitio.yml"
   pull_request:
     paths:
       - "sitio/**"
+      - "datos/lineas/*/geo/**"
       - "scripts/verificar_temas.py"
       - ".github/workflows/sitio.yml"
   workflow_dispatch: {}
@@ -43,6 +45,9 @@ jobs:
           # solo las etiquetas <script src> y <link href> del HTML, no los textos dentro del JavaScript
           for f in $(grep -oE '<(script|link)[^>]* (src|href)="[^"#:?$]+"' index.html | sed -E 's/.* (src|href)="//; s/"$//'); do
             if [ ! -f "$f" ]; then echo "::error file=sitio/index.html::No existe sitio/$f"; faltan=1; fi
+          done
+          for f in trazas-roca-mdp.geojson estaciones-roca-mdp.geojson; do
+            if ! cmp -s "datos/roca-mdp/$f" "../datos/lineas/roca-mdp/geo/$f"; then echo "::error file=sitio/datos/roca-mdp/$f::Difiere de datos/lineas/roca-mdp/geo/$f; copialo de nuevo"; faltan=1; fi
           done
           tema=$(grep -oE 'tema: *"[a-z0-9-]+"' config.js | grep -oE '"[a-z0-9-]+"' | tr -d '"')
           if [ ! -f "temas/$tema.css" ]; then echo "::error file=sitio/config.js::El tema \"$tema\" no existe en sitio/temas/"; faltan=1; fi
