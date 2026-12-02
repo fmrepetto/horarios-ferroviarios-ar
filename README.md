@@ -49,6 +49,7 @@ datos/lineas/<linea>/
   temporadas/<temporada>/
     horario.csv                 horario transcripto (ver docs/carga-de-horarios.md)
     temporada.yml               vigencia, feriados y fuentes
+  geo/                          trazas y estaciones de OpenStreetMap (GeoJSON, licencia ODbL)
 salida/                         feeds GTFS generados (.zip), uno por temporada
 scripts/
   build_gtfs.py                 horario.csv -> GTFS
@@ -97,4 +98,4 @@ Estos datos no son oficiales.
 
 ## Licencia
 
-Código: [MIT](LICENSE). Datos: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es), citando las fuentes originales.
+Código: [MIT](LICENSE). Datos: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es), citando las fuentes originales. Las trazas de `datos/lineas/*/geo/` vienen de OpenStreetMap y son [ODbL](https://opendatacommons.org/licenses/odbl/) (© colaboradores de OpenStreetMap).
