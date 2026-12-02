@@ -9,6 +9,10 @@ Formato: **Decisión** · por qué · alternativas descartadas.
 - **Dominio**: subdominio de Plataforma14, dominio propio o `*.pages.dev`. Mientras tanto se usa `*.pages.dev`.
 - **Fin de vigencia** de las temporadas 2022/23, 2023/24 y 2025/26, y **inicio** de 2025/26: hoy son supuestos (ver `temporada.yml`).
 
+## 2026-12-02 · Trazas de OpenStreetMap
+
+- **Trazas y estaciones de OpenStreetMap en `datos/lineas/<linea>/geo/`** (GeoJSON, WGS84, simplificadas a 4 m), bajadas una vez y guardadas en el repo. Incluye el ramal General Guido – Divisadero de Pinamar. · Van junto a los demás datos de la línea, siguiendo la estructura en español del repo (`datos/`, no `data/`). · Estos archivos son **ODbL 1.0**, no CC BY: el mapa tiene que mostrar "© colaboradores de OpenStreetMap".
+
 ## 2026-12-02 · Publicación (fase 0)
 
 - **El sitio publicado vive en `sitio/`, sin paso de build** en la fase 0. Cloudflare Pages sirve esa carpeta tal cual (build command vacío, salida `sitio`). · El prototipo ya es HTML y JS listos; agregar un build ahora solo suma piezas que fallan. · En la fase 2 (Svelte + Vite) pasa a `npm run build` con salida `dist`. La carpeta `prototipo/` del borrador se reemplazó por `sitio/`.
