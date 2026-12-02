@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Validador de GTFS (se descarga aparte) y sus reportes
+*.jar
+validacion/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.idea/
+
+# Cloudflare / Node (para la fase 2)
+node_modules/
+.wrangler/
+dist/
