@@ -1,0 +1,11 @@
+{
+  // VS Code ofrece instalar estas extensiones al abrir el proyecto.
+  "recommendations": [
+    "ms-python.python",
+    "redhat.vscode-yaml",
+    "mechatocny.rainbow-csv",
+    "ms-vscode.live-server",
+    "github.vscode-github-actions",
+    "github.vscode-pull-request-github"
+  ]
+}

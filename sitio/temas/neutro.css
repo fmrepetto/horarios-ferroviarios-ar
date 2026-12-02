@@ -1,0 +1,34 @@
+/*
+  Tema "neutro": de ejemplo, para insertar el simulador en un sitio ajeno.
+  Usa la fuente del sistema, esquinas redondeadas, sin franja superior y solo modo claro.
+  Probalo con ?tema=neutro
+*/
+:root {
+  color-scheme: light;
+
+  --fondo: #fafafa;
+  --texto: #1f2933;
+  --texto-suave: #616e7c;
+  --linea: #e4e7eb;
+  --resaltado-fila: #fdf3d8;
+
+  --mar: #dceef7;
+  --tierra: #ffffff;
+  --via: #3e4c59;
+
+  --temporada-a: #2f6fb3;
+  --temporada-b: #c2410c;
+  --ahora: #b91c1c;
+
+  --fuente-texto: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fuente-titulos: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --peso-titulos: 700;
+  --ancho-titulos: 100%;
+  --tamano-texto: 16px;
+
+  --radio: 10px;
+  --radio-mapa: 14px;
+  --borde-controles: 1px;
+  --franja-superior: 0px;
+  --franja-superior-color: var(--texto);
+}

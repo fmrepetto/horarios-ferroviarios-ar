@@ -1,0 +1,2 @@
+# Dependencias de los scripts de datos (scripts/*.py)
+pyyaml>=6.0

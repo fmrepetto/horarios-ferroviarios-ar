@@ -1,0 +1,9 @@
+nombre: Verano 2026/27
+desde: 2026-12-14
+hasta: 2027-04-04
+feriados: [2026-12-25, 2027-01-01, 2027-02-08, 2027-02-09, 2027-03-24, 2027-03-26, 2027-04-02]
+fuentes:
+  - titulo: Infozona y BAE Negocios, noviembre 2026 (salidas y paradas)
+    url: https://www.infozona.com.ar/tren-a-mar-del-plata-para-el-verano-2027-cuanto-salen-los-pasajes-los-nuevos-horarios-y-como-pagar-en-cuotas-sin-interes/
+    tipo: prensa
+notas: Salidas y paradas publicadas. Horas de paso y llegada estimadas (marcadas con ~).

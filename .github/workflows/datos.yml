@@ -1,0 +1,96 @@
+# Datos: regenera los GTFS desde los horarios cargados a mano y los valida.
+#
+# Falla si:
+#   - build_gtfs.py no puede leer un horario (fila mal escrita, estación desconocida...)
+#   - los .zip de salida/ no coinciden con lo que generan los horarios (alguien
+#     cambió un horario.csv y se olvidó de correr el script)
+#   - el validador oficial de MobilityData encuentra un ERROR en algún feed
+name: Datos (GTFS)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "datos/**"
+      - "scripts/build_gtfs.py"
+      - "salida/**"
+      - "requirements.txt"
+      - ".github/workflows/datos.yml"
+  pull_request:
+    paths:
+      - "datos/**"
+      - "scripts/build_gtfs.py"
+      - "salida/**"
+      - "requirements.txt"
+      - ".github/workflows/datos.yml"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  gtfs:
+    name: Generar y validar GTFS
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Generar GTFS
+        run: python scripts/build_gtfs.py
+
+      - name: Comprobar que salida/ está al día
+        run: |
+          if ! git diff --quiet -- salida/ || [ -n "$(git ls-files --others --exclude-standard salida/)" ]; then
+            echo "::error::Los GTFS de salida/ no coinciden con los horarios. Corré 'python scripts/build_gtfs.py' y subí los .zip."
+            git status --short salida/
+            exit 1
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Descargar el validador de MobilityData
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo MobilityData/gtfs-validator \
+            --pattern 'gtfs-validator-*-cli.jar' --output validador.jar
+          java -jar validador.jar --version || true
+
+      - name: Validar cada feed
+        run: |
+          estado=0
+          for zip in salida/*.zip; do
+            nombre=$(basename "$zip" .zip)
+            java -jar validador.jar -i "$zip" -o "validacion/$nombre" > /dev/null
+            python - "$nombre" "validacion/$nombre/report.json" <<'PY' || estado=1
+          import json, sys
+          nombre, ruta = sys.argv[1], sys.argv[2]
+          avisos = json.load(open(ruta, encoding="utf-8")).get("notices", [])
+          errores = [a for a in avisos if a.get("severity") == "ERROR"]
+          resumen = ", ".join(f"{a['code']} ({a.get('totalNotices', '?')})" for a in avisos) or "sin avisos"
+          print(f"{nombre}: {resumen}")
+          for a in errores:
+              print(f"::error title={nombre}::{a['code']} ({a.get('totalNotices', '?')})")
+          sys.exit(1 if errores else 0)
+          PY
+          done
+          exit $estado
+
+      - name: Guardar los reportes de validación
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validacion-gtfs
+          path: validacion/
+          if-no-files-found: ignore
